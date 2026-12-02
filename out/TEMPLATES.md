@@ -97,7 +97,7 @@ Page ID on every master: `PBxNNkyTSVJ6J4Q9`
 
 | Field | Locator ID | Colour |
 |---|---|---|
-| `ART PLACEHOLDER` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
 | `[HEADLINE: 6 WORDS MAX]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
 | `[SUBHEAD: ONE SENTENCE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
 | `[CHARACTER NAME]` | `...-LBwtXsL5lTBgtfwn` | `#2FA3AC` |
@@ -111,7 +111,7 @@ top and bottom. Keep any added element inside that range.
 
 | Field | Locator ID | Colour |
 |---|---|---|
-| `ART PLACEHOLDER` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
 | `[STORY HEADLINE]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
 | `[DETAIL LINE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
 | `[SWIPE UP OR TAP CTA]` | `...-LB85r6JRzQBy3qz9` | `#C8A24A` |
@@ -123,7 +123,7 @@ Supporting line B was deleted on this master; the story carries four fields, not
 
 | Field | Locator ID | Colour |
 |---|---|---|
-| `PRODUCT PHOTO PLACEHOLDER` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[PRODUCT PHOTO PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
 | `[PRODUCT NAME]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
 | `[PRICE: $00]` | `...-LBwtXsL5lTBgtfwn` | `#C8A24A`, 88 px |
 | `[DETAIL: MATERIAL AND SIZE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
@@ -138,7 +138,7 @@ into the placeholder because the string overflowed the element at the inherited 
 
 | Field | Locator ID | Colour |
 |---|---|---|
-| `ART PLACEHOLDER` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
 | `[DROP NAME]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
 | `[DROP DATE: MONTH 00]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
 | `[TIME: 00:00 PT]` | `...-LBwtXsL5lTBgtfwn` | `#2FA3AC` |
@@ -204,7 +204,15 @@ design ID and the edit link.
    (`brand_kit_id kAF5ppZL_rs`) but `list-brand-kits` returns only its ID, with no palette or
    font data, so there was nothing to apply or document. If it holds a palette you prefer,
    the master can be regenerated against it and the other three re-derived.
-4. **Superseded drafts remain in your Canva account at root level.** The MCP connector has no
+4. **The page background carries ghost artifacts.** The background image `MAHcj_XSLzE` was
+   generated for the original 1080 x 1440 feed post and holds faint impressions of layout
+   furniture. Each master places it at a different scale and offset, so the ghosts land in
+   different places; they are most visible in the lower third of master 02. They are pixels in
+   the image, not elements, so no element edit removes them. Covering the page with a solid
+   `#0B0B0C` rectangle layered to the back would remove them and make the contrast ratios
+   above exact, at the cost of the generated background's subtle gradient. Not done, because
+   that is a taste decision.
+5. **Superseded drafts remain in your Canva account at root level.** The MCP connector has no
    delete tool, so these were moved out of the masters folder but could not be removed. Delete
    them manually: `DAHcj9m8RhE`, `DAHcjwbZxIo`, `DAHcj3n_k1k`, `DAHcj4ow7d0`, `DAHcj6cfB78`,
    `DAHcj2mxvm8`.
@@ -212,4 +220,20 @@ design ID and the edit link.
 ## Review
 
 An independent check of these four designs, performed by a reviewer that was given only the
-design IDs, is in `FEEDBACK.md`.
+design IDs and none of the build reasoning, is in `FEEDBACK.md`. It returned 11 clear fixes
+and 23 items needing your judgement.
+
+**All 11 clear fixes have been applied and verified**, and the applied-fix log at the end of
+`FEEDBACK.md` records every coordinate changed. In summary: the gold rule, the artwork panel,
+the artwork caption and several centred lines were each off the centre axis by 4 to 67 px in a
+consistent leftward or rightward bias inherited from the original generation, and the image
+placeholder was the only one of 22 fields not wrapped in square brackets. Both classes are now
+corrected across all four masters, which is why the field tables above show
+`[ART PLACEHOLDER]` rather than `ART PLACEHOLDER`.
+
+The 23 remaining items are yours to decide. The most consequential, and the one to read first,
+is that **the display headline slot holds about 21 to 23 characters on one line** while master
+01's own label reads "6 WORDS MAX", which is roughly 35 characters. Vertical clearance below
+the headline is 22 to 45 px against the 150 to 230 px a wrapped second line needs, so longer
+copy collides with the rule beneath it rather than wrapping safely. Decide a real character
+limit per slot before the first fill run.
