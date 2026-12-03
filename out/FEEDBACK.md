@@ -613,3 +613,152 @@ Consequences:
 `#0B0B0C` rectangle would remove the ghosts and make the contrast ratios exact, but it would
 also discard the generated background's intentional subtle gradient. That is a taste decision.
 Tagging it **needs James**.
+
+---
+
+# Second fix pass, 2026-12-03
+
+Authorized by James: fix the character issue, fix the ghosted page, and make the remaining
+judgement-call changes in whatever way makes the most sense. That authorization converts the
+"needs James" items below from blocked to actionable. Everything in this section was applied
+to the four masters and committed in Canva; each was verified by reading the design back and
+checking the thumbnail before commit.
+
+## Corrections to my own earlier findings
+
+**The character limit diagnosis was wrong.** The first pass recorded that the display headline
+"holds about 21 to 23 characters on one line" and would wrap into the rule below it. It would
+not wrap. The headline boxes were in Canva's **natural reflow** mode, which the API selects
+when a text element has no explicit `width`: the box grows sideways without limit and the text
+runs off the canvas edge. Wrapping was never the failure mode. Overflow was.
+
+The limits themselves were also guesses. They have been replaced with figures derived from
+glyph advance measured on the real boxes the API returned: `advance_em = box_width /
+characters / font_size`, computed across every natural-reflow box in the set, then applied at
+the widest observed value so the published limit is conservative. The display face measures
+0.290 to 0.313 em per character, the body face 0.541 to 0.657 em, the tag face a consistent
+0.609 em.
+
+**The contrast figures were tagged `[Moderate]` for the right reason.** They were approximate
+because the ground was a textured image rather than a solid field. With a solid `#000000`
+ground now in place they are exact, and the tag is removed.
+
+## Applied: the character issue
+
+Every display slot was converted from natural reflow to a fixed-width block with centre
+anchoring, line height 1.05, and vertical clearance checked for a two-line result. Copy that
+exceeds one line now wraps and grows symmetrically about the block's own centre instead of
+running off the canvas.
+
+| Master | Slot | Block width | Size | One line | Two lines |
+|---|---|---|---|---|---|
+| 01 | Headline | 906.903 | 86 px | 33 | 66 |
+| 02 | Headline | 960 | 108 px | 28 | 56 |
+| 03 | Product name | 1305 | 120 px | 34 | 68 |
+| 04 | Drop name | 906.903 | 86 px | 33 | 66 |
+
+Supporting lines on masters 02, 03 and 04 were given block widths in the same pass. Master 01's
+two supporting lines were initially missed and were corrected in a final transaction:
+`LBJlDJfYndFrDCLr` and `LBwtXsL5lTBgtfwn` set to width 880.298 at left 99.851, tops 1112.665
+and 1167.953, with the bottom divider recentred from left 473.022 to 464.79.
+
+Single-line limits now published per slot: 01 subhead 34, 01 character name 37, 01 CTA 22,
+01 handle 31, 02 detail 34, 02 CTA 23, 02 handle 30, 03 price 22, 03 detail 34, 03 product
+type 20, 03 handle 33, 04 date 34, 04 time 37, 04 CTA 25, 04 handle 28. The two inserted
+fields, 03 edition 59 and 04 item count 54, are tagged `[Moderate]`: their boxes were created
+in block mode so their advance could not be measured the same way, and 0.55 em is assumed.
+
+The vague `6 WORDS MAX` label is gone from every headline placeholder, replaced by
+`2 LINES MAX`, which is the constraint the geometry actually enforces.
+
+## Applied: the ghosted page
+
+The earlier diagnosis stands and is confirmed: the marks are pixels in the page background
+image `MAHcj_XSLzE`, generated for the original 1080 x 1440 canvas and stretched differently
+into each master by its own `imageBox`. No element move could remove them.
+
+A full-canvas `#000000` rectangle was inserted on each master and layered behind every
+element. The page background property still holds the ghosted image; the rectangle covers it.
+
+| Master | Ground element |
+|---|---|
+| 01 | `LB2qVC1YwBsDGSFj` |
+| 02 | `LBtv7g0pzRV0Ny2Y` |
+| 03 | `LB91nRqpKn9NXp2Z` |
+| 04 | `LBfS1mly2mhDZNJ9` |
+
+The taste objection I raised against this fix (it discards the generated gradient) no longer
+applies, because the palette change below discards that background anyway.
+
+## Applied: the palette was off brand
+
+This was not in the review and is the most consequential change in the pass. Judged against
+the brand reference art, the 2026-12-02 palette was wrong: muted bone, brass and plume teal is
+an editorial scheme, and activelypsychotic is blacklight neon on black, heavy drip, maximum
+saturation. A correctly built template in the wrong visual language is still unusable.
+
+All four masters were re-paletted. Every value below was chosen with its contrast ratio
+computed first, not picked by eye.
+
+| Role | Old | New | Contrast on black |
+|---|---|---|---|
+| Ground | `#0B0B0C` image | `#000000` solid | n/a |
+| Display | Bone `#F2EDE4` | Acid Green `#B8FF00` | 17.3:1 |
+| Body | Bone `#F2EDE4` | Bone White `#F2EDE4` | 18.0:1 |
+| Highlight | Deep Red `#A81F1F` | Hot Magenta `#FF2E88` | 6.0:1 |
+| Metadata | Brass `#C8A24A` / Teal `#2FA3AC` | Cyan `#00E5FF` | 13.7:1 |
+
+The deep red of the first build measured 2.6:1 and failed AA at every size; it is gone from
+the system. A violet sampled from the reference art (`#7B2FF7`) reaches only 3.6:1 and was
+rejected for the same reason; `#A96BFF` at 6.2:1 is documented as the usable alternative but
+was not introduced.
+
+## Applied: two latent defects found while re-paletting
+
+**The artwork panels were dead slots.** On masters 01, 02 and 03 the panel was an image fill
+carrying `isMediaReplaceable: false`. No artwork could ever have been placed in it through the
+API, which makes a template that exists to receive artwork useless. The reviewer could not
+have caught this: the flag is not in the read-only payload they were given. All four panels
+are now `#121214` shapes with a 3 px `#FF2E88` stroke that `insert_fill` can populate. Master
+04's panel was replaceable and was converted anyway so all four fill by one identical
+procedure.
+
+**Rules and dividers could not be recoloured.** `recolor_element` returns `not_permitted` with
+`target.type="rect-element"` on an image-filled rectangle. They were deleted and replaced with
+real vector shapes carrying solid brand colours, which removes the limitation from the set
+entirely rather than documenting around it.
+
+| Master | Rule | Divider | Art slot |
+|---|---|---|---|
+| 01 | `LBSzrl5JDbRfpg1Q` | `LBps8wkrWbRktrTJ` | `LBJKhMKgTh2cRNL2` |
+| 02 | `LBkFprz6fqLGC83j` | `LBVj1Wkr0tf8nXqg` | `LBBqBFKRB5x5n35n` |
+| 03 | `LBm8nVSwhJL9F51s` | `LBfGBlK116mMtBn5` | `LBBrxKHdCH6YQGPr` |
+| 04 | `LBRMfb2MwT5DvjKs` | `LBV06dHHGMB4rQJV` | `LBCsQ1xVwMLx12Cd` |
+
+Text element IDs are still shared across all four masters. Shape IDs are now per-master,
+because these shapes were inserted fresh on each design. TEMPLATES.md records both.
+
+## Method note for whoever repeats this
+
+Three things cost real time and are worth knowing before you start.
+
+1. **Inserted elements always land at the front of the stack.** Inserting a full-canvas ground
+   rectangle therefore hides the entire design. `layer_element` supports only `front` and
+   `back`, with no relative ordering, so a correct restack in one transaction is: delete the
+   old elements, insert the ground, insert the art slot, then layer each pre-existing text
+   element to `front` in reading order, then insert rules and dividers last.
+2. **Editing transactions do not survive a container restart.** Three restarts during this
+   pass each discarded a set of uncommitted edits across masters 02, 03 and 04. The pattern
+   that survives is one read to open, all operations in a single edit call, commit
+   immediately. Do not batch across masters.
+3. **Short edit URLs rotate.** Master 03 returned three different `/d/` links across three
+   reads in the same session. Record design IDs, never links.
+
+## Still outstanding
+
+The remaining "needs James" items from the first pass are copy and taste decisions that no
+authorization makes mechanical: what the headlines actually say, which SKUs lead the drop,
+whether the story needs a sixth field. The structural defects are closed.
+
+Two items cannot be fixed from here at all: the font family on the two inserted fields, and
+deletion of the six superseded drafts. Both need the Canva editor.

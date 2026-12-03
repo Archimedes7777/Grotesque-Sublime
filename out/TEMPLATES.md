@@ -1,19 +1,22 @@
 # activelypsychotic master templates
 
-Built 2026-12-02 in Canva. Folder: **activelypsychotic Masters**, folder_id `FAHcj3noHK0`,
+Built 2026-12-02, re-paletted to the brand and repaired 2026-12-03, in Canva.
+Folder: **activelypsychotic Masters**, folder_id `FAHcj3noHK0`,
 https://www.canva.com/folder/FAHcj3noHK0
 
-The folder is the reliable entry point. The per-design short links below were issued by the
-Canva API during this session and may rotate; the design IDs do not change.
+The folder is the only reliable entry point. **Per-design short links rotate.** The Canva API
+issued a different `edit_url` on every read of the same design during this session, so any
+short link written down here would be stale by the time you used it. Design IDs do not change.
+Open the folder, or open a design by ID from the Canva app.
 
 ## The four masters
 
-| # | Title | Design ID | Canvas | Edit link |
-|---|---|---|---|---|
-| 01 | AP Master 01 - IG Feed Post | `DAHcj-tTxJA` | 1080 x 1350 | https://www.canva.com/d/1yLu3XBYOEKYrs1 |
-| 02 | AP Master 02 - IG Story | `DAHckxKIy0M` | 1080 x 1920 | https://www.canva.com/d/jgNxxE_YAd-TJ-t |
-| 03 | AP Master 03 - Product Listing Hero | `DAHck1ePNes` | 2000 x 2000 | https://www.canva.com/d/5UrlaBI0KWNFpHg |
-| 04 | AP Master 04 - Drop Carousel Cover | `DAHck1XFDkM` | 1080 x 1350 | https://www.canva.com/d/_aGngOiI0LWon61 |
+| # | Title | Design ID | Canvas |
+|---|---|---|---|
+| 01 | AP Master 01 - IG Feed Post | `DAHcj-tTxJA` | 1080 x 1350 |
+| 02 | AP Master 02 - IG Story | `DAHckxKIy0M` | 1080 x 1920 |
+| 03 | AP Master 03 - Product Listing Hero | `DAHck1ePNes` | 2000 x 2000 |
+| 04 | AP Master 04 - Drop Carousel Cover | `DAHck1XFDkM` | 1080 x 1350 |
 
 Masters 02, 03 and 04 were derived from master 01 by resize and copy rather than generated
 separately. That is deliberate: it is the only way to guarantee one palette and one type
@@ -23,128 +26,199 @@ palettes on the first pass, so that approach was abandoned.
 
 ## Palette
 
-Every text colour below was read back from the committed designs, not assumed.
+The muted editorial palette of the 2026-12-02 build (bone, brass, plume teal on near-black)
+was **wrong for this brand** and has been replaced. `activelypsychotic` is blacklight neon on
+pure black: acid green, hot magenta and cyan, heavy drip, maximum saturation. Every colour
+below was read back from the committed designs, not assumed.
 
 | Role | Name | Hex | Used for |
 |---|---|---|---|
-| Primary text | Bone White | `#F2EDE4` | Display headlines, primary supporting lines, placeholder captions |
-| Display accent | Brass | `#C8A24A` | Price, left tag slot, the 2px horizontal rule |
-| Secondary accent | Plume Teal | `#2FA3AC` | Handle, secondary supporting lines, edition line |
-| Shape fill | Deep Red | approx `#A81F1F` | Artwork and product photo placeholder blocks |
-| Ground | Near black | approx `#0B0B0C` | Page background |
+| Ground | Pure Black | `#000000` | Full-canvas ground rectangle on every master |
+| Display | Acid Green | `#B8FF00` | Headline, drop name, product name |
+| Body | Bone White | `#F2EDE4` | Subhead, detail lines, slot labels |
+| Highlight | Hot Magenta | `#FF2E88` | Character name, price, drop time, horizontal rules, slot borders |
+| Metadata | Cyan | `#00E5FF` | CTA, handle, product type, edition, item count, bottom dividers |
+| Slot fill | Slot Graphite | `#121214` | Interior of the art and product photo slots |
 
 ### Contrast
 
-Ratios below use the WCAG 2.x relative luminance formula against a nominal `#0B0B0C` ground.
+Ratios use the WCAG 2.x relative luminance formula. Unlike the 2026-12-02 build these are
+**exact, not approximate**, because the ground is now a solid `#000000` rectangle rather than
+a gradient image fill.
 
-| Foreground | Ratio vs `#0B0B0C` | WCAG AA |
+| Foreground | Ratio vs `#000000` | WCAG AA |
 |---|---|---|
-| Bone White `#F2EDE4` | 16.6:1 | Passes AA and AAA at any size |
-| Brass `#C8A24A` | 8.0:1 | Passes AA and AAA at any size |
-| Plume Teal `#2FA3AC` | 6.4:1 | Passes AA at any size |
-| Deep Red `#A81F1F` | 2.6:1 | Fails at every size. Shape fill only, never text |
-| Bone White on Deep Red | approx 6.3:1 | Passes AA at any size |
+| Bone White `#F2EDE4` | 18.0:1 | Passes AA and AAA at any size |
+| Acid Green `#B8FF00` | 17.3:1 | Passes AA and AAA at any size |
+| Cyan `#00E5FF` | 13.7:1 | Passes AA and AAA at any size |
+| Hot Magenta `#FF2E88` | 6.0:1 | Passes AA at any size, fails AAA for normal text |
+| Slot Graphite `#121214` | 1.1:1 | Fill only. Never text. Its edge is carried by a 3 px magenta stroke, not by its own contrast |
+| Bone White on Slot Graphite | 16.2:1 | Passes AA and AAA at any size |
 
-**Caveat [Moderate]:** the page background and the placeholder blocks are Canva-generated
-**image** fills, not solid colour fields, and they carry a subtle gradient. The ratios above
-are therefore computed against the nominal colour, not sampled from rendered pixels. Treat
-them as close approximations. The practical rule holds regardless: never set text in Deep Red.
+Every colour that carries text passes AA at every size. The Deep Red of the previous build,
+which failed at 2.6:1, is gone from the system.
+
+> A violet (`#7B2FF7`) appears in the reference art but was left out of the system: it reaches
+> only 3.6:1 on black, which fails AA for normal text. If you want violet in the set, use
+> `#A96BFF`, which measures 6.2:1 and passes.
 
 ## Type system
 
-Canva exposes fonts by internal reference, not by name, so the refs are recorded here as the
-authoritative identifier.
+Canva exposes fonts by internal reference, not by name, so the refs are the authoritative
+identifier.
 
-| Role | Font ref | Size range across the set | Treatment |
+| Role | Font ref | Sizes in the set | Treatment |
 |---|---|---|---|
-| Display | `YAEp6dEg5M8` | 132 to 196 px | Bold, uppercase, line height 1.0 |
+| Display | `YAEp6dEg5M8` | 86, 108, 120 px | Bold, uppercase, line height 1.05, centre anchored |
 | Body / supporting | `YAD1aU3sLnI` | 36 to 88 px | Letter spacing 0.07 |
 | Tag / handle | `YAFdJkvp3-k` | 26 to 40 px | Medium weight, letter spacing 0.01 |
-| Placeholder caption | `YACgEev4gKc` | 41 to 61 px | Sits on the artwork block |
+| Slot label | `YACgEev4gKc` | 41 to 61 px | Sits inside the art slot, deleted on fill |
 
-**Known inconsistency:** two fields had to be inserted rather than inherited, because the
-master had no spare element for them. They carry Canva's default font ref `YACgEZ1cb1Q`:
+**Known inconsistency:** two fields were inserted rather than inherited and carry Canva's
+default font ref `YACgEZ1cb1Q`: `[EDITION: LIMITED RUN OF 00]` on master 03 and
+`[ITEM COUNT: 00 PIECES]` on master 04. Their colour and size match the system, their typeface
+does not, and the API cannot change it. Two clicks each in the Canva editor fixes it: select
+the element, set its font to match the handle on the same design.
 
-- `[EDITION: LIMITED RUN OF 00]` on master 03
-- `[ITEM COUNT: 00 PIECES]` on master 04
+## Character limits
 
-Their colour and size were matched to the system but their typeface was not, because the API
-cannot change it. Fixing this takes two clicks each in the Canva editor: select the element,
-set the font to match the tag font used by the handle on the same design.
+This replaces the vague "6 WORDS MAX" label, which was the headline defect in the 2026-12-02
+build. The limits are derived from glyph advance measured on the real text boxes returned by
+the API, not estimated by eye.
+
+Method: for each font, advance per character was computed as `box_width / characters /
+font_size` across every natural-reflow box in the set. The display face measured 0.290 to
+0.313 em and the body face 0.541 to 0.657 em. The **widest** observed value is used below, so
+the limits are conservative: real copy in ordinary mixed uppercase will usually fit a little
+more, never less.
+
+Every display slot is now a fixed-width block with centre anchoring, so copy **wraps** to a
+second line instead of running off the canvas edge, and the block grows symmetrically about
+its own centre. Vertical clearance was checked for the two-line case on all four.
+
+| Master | Slot | Per line | Two lines | Note |
+|---|---|---|---|---|
+| 01 | Headline | 33 | **66** | 86 px, block width 906.9 |
+| 02 | Headline | 28 | **56** | 108 px, block width 960 |
+| 03 | Product name | 34 | **68** | 120 px, block width 1305 |
+| 04 | Drop name | 33 | **66** | 86 px, block width 906.9 |
+
+Supporting slots are single line. Exceeding these wraps to a second line, which will collide
+with the element below; shorten the copy instead.
+
+| Master | Slot | Limit |
+|---|---|---|
+| 01 | Subhead | 34 |
+| 01 | Character name | 37 |
+| 01 | CTA / handle | 22 / 31 |
+| 02 | Detail line | 34 |
+| 02 | CTA / handle | 23 / 30 |
+| 03 | Price | 22 |
+| 03 | Detail | 34 |
+| 03 | Edition | 59 [Moderate] |
+| 03 | Product type / handle | 20 / 33 |
+| 04 | Drop date | 34 |
+| 04 | Drop time | 37 |
+| 04 | Item count | 54 [Moderate] |
+| 04 | CTA / handle | 25 / 28 |
+
+The two `[Moderate]` figures are the inserted fields on the non-system font, whose advance
+could not be measured the same way because their boxes were created in block mode. They assume
+0.55 em and should be treated as indicative.
 
 ## Element map
 
-All four masters inherit the same page ID and the same element locator IDs, because they
-descend from one master. This is what makes a scripted fill run possible.
+The **text** elements share locator IDs across all four masters, because they descend from one
+master. The **shape** elements do not: the grounds, slots, rules and dividers were inserted
+fresh on each master on 2026-12-03 and each has its own ID. The old claim that every ID is
+shared is no longer true.
 
-Page ID on every master: `PBxNNkyTSVJ6J4Q9`
+Page ID on every master: `PBxNNkyTSVJ6J4Q9`. Prefix every locator ID below with it.
 
-| Slot | Locator ID | Type |
-|---|---|---|
-| Artwork / product block | `PBxNNkyTSVJ6J4Q9-LB3R0M2pMb05jHCD` | rect, image fill |
-| Placeholder caption | `PBxNNkyTSVJ6J4Q9-LBFhykFfrmgt5Ckq` | text |
-| Display headline | `PBxNNkyTSVJ6J4Q9-LBLlpl1hbCMwkxRJ` | text |
-| Horizontal rule | `PBxNNkyTSVJ6J4Q9-LBBmc7C9kcn6C5v4` | rect, image fill |
-| Supporting line A | `PBxNNkyTSVJ6J4Q9-LBJlDJfYndFrDCLr` | text |
-| Supporting line B | `PBxNNkyTSVJ6J4Q9-LBwtXsL5lTBgtfwn` | text (deleted on master 02) |
-| Left tag slot | `PBxNNkyTSVJ6J4Q9-LB85r6JRzQBy3qz9` | text |
-| Divider bar | `PBxNNkyTSVJ6J4Q9-LBZlxlMFr7bqyM20` | rect, image fill |
-| Handle slot | `PBxNNkyTSVJ6J4Q9-LBX9R9Brpc36yQG3` | text |
+Shared text IDs:
+
+| Slot | Element ID |
+|---|---|
+| Slot label | `LBFhykFfrmgt5Ckq` |
+| Display headline | `LBLlpl1hbCMwkxRJ` |
+| Supporting line A | `LBJlDJfYndFrDCLr` |
+| Supporting line B | `LBwtXsL5lTBgtfwn` (absent on master 02) |
+| Left tag slot | `LB85r6JRzQBy3qz9` |
+| Handle slot | `LBX9R9Brpc36yQG3` |
+| Inserted field | `LBhPJG8HKk1g1yZd` (03), `LBzq03t3YJYLW29z` (04) |
+
+Per-master shape IDs:
+
+| Shape | 01 | 02 | 03 | 04 |
+|---|---|---|---|---|
+| Ground | `LB2qVC1YwBsDGSFj` | `LBtv7g0pzRV0Ny2Y` | `LB91nRqpKn9NXp2Z` | `LBfS1mly2mhDZNJ9` |
+| Art / photo slot | `LBJKhMKgTh2cRNL2` | `LBBqBFKRB5x5n35n` | `LBBrxKHdCH6YQGPr` | `LBCsQ1xVwMLx12Cd` |
+| Horizontal rule | `LBSzrl5JDbRfpg1Q` | `LBkFprz6fqLGC83j` | `LBm8nVSwhJL9F51s` | `LBRMfb2MwT5DvjKs` |
+| Bottom divider | `LBps8wkrWbRktrTJ` | `LBVj1Wkr0tf8nXqg` | `LBfGBlK116mMtBn5` | `LBV06dHHGMB4rQJV` |
+
+Slot geometry, for `insert_fill` during a fill run:
+
+| Master | Slot top | left | width | height |
+|---|---|---|---|---|
+| 01 | 51.021 | 99.377 | 881.245 | 760 |
+| 02 | 279.552 | 59.501 | 960.997 | 893.831 |
+| 03 | 75.587 | 347.226 | 1305.549 | 1214.301 |
+| 04 | 51.021 | 99.377 | 881.245 | 760 |
 
 ## Placeholder fields by master
 
 ### Master 01, IG feed post, `DAHcj-tTxJA`
 
-| Field | Locator ID | Colour |
+| Field | Element ID | Colour |
 |---|---|---|
-| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
-| `[HEADLINE: 6 WORDS MAX]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
-| `[SUBHEAD: ONE SENTENCE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
-| `[CHARACTER NAME]` | `...-LBwtXsL5lTBgtfwn` | `#2FA3AC` |
-| `[CTA: LINK IN BIO]` | `...-LB85r6JRzQBy3qz9` | `#C8A24A` |
-| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `...-LBX9R9Brpc36yQG3` | `#2FA3AC` |
+| `[ART SLOT 881 x 760]` | `LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[HEADLINE 2 LINES MAX]` | `LBLlpl1hbCMwkxRJ` | `#B8FF00` |
+| `[SUBHEAD: ONE SENTENCE]` | `LBJlDJfYndFrDCLr` | `#F2EDE4` |
+| `[CHARACTER NAME]` | `LBwtXsL5lTBgtfwn` | `#FF2E88` |
+| `[CTA: LINK IN BIO]` | `LB85r6JRzQBy3qz9` | `#00E5FF` |
+| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `LBX9R9Brpc36yQG3` | `#00E5FF` |
 
 ### Master 02, IG story, `DAHckxKIy0M`
 
-Content occupies y=280 to y=1636 on a 1920 canvas, clearing the 250 px interface bands at
-top and bottom. Keep any added element inside that range.
+Content occupies y=280 to y=1666 on a 1920 canvas, clearing the roughly 250 px interface bands
+at top and bottom. Keep any added element inside that range.
 
-| Field | Locator ID | Colour |
+| Field | Element ID | Colour |
 |---|---|---|
-| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
-| `[STORY HEADLINE]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
-| `[DETAIL LINE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
-| `[SWIPE UP OR TAP CTA]` | `...-LB85r6JRzQBy3qz9` | `#C8A24A` |
-| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `...-LBX9R9Brpc36yQG3` | `#2FA3AC` |
+| `[ART SLOT 961 x 894]` | `LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[HEADLINE 2 LINES MAX]` | `LBLlpl1hbCMwkxRJ` | `#B8FF00` |
+| `[DETAIL LINE]` | `LBJlDJfYndFrDCLr` | `#F2EDE4` |
+| `[SWIPE UP OR TAP CTA]` | `LB85r6JRzQBy3qz9` | `#00E5FF` |
+| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `LBX9R9Brpc36yQG3` | `#00E5FF` |
 
-Supporting line B was deleted on this master; the story carries four fields, not five.
+The story carries five fields, not six: supporting line B does not exist on this master.
 
 ### Master 03, product listing hero, `DAHck1ePNes`
 
-| Field | Locator ID | Colour |
+| Field | Element ID | Colour |
 |---|---|---|
-| `[PRODUCT PHOTO PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
-| `[PRODUCT NAME]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
-| `[PRICE: $00]` | `...-LBwtXsL5lTBgtfwn` | `#C8A24A`, 88 px |
-| `[DETAIL: MATERIAL AND SIZE]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
-| `[EDITION: LIMITED RUN OF 00]` | `...-LBhPJG8HKk1g1yZd` | `#2FA3AC`, non-system font |
-| `[PRODUCT TYPE]` | `...-LB85r6JRzQBy3qz9` | `#C8A24A` |
-| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `...-LBX9R9Brpc36yQG3` | `#2FA3AC` |
+| `[PRODUCT PHOTO SLOT 1306 x 1214]` | `LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[PRODUCT NAME 2 LINES MAX]` | `LBLlpl1hbCMwkxRJ` | `#B8FF00` |
+| `[PRICE: $00]` | `LBwtXsL5lTBgtfwn` | `#FF2E88`, 88 px |
+| `[DETAIL: MATERIAL AND SIZE]` | `LBJlDJfYndFrDCLr` | `#F2EDE4` |
+| `[EDITION: LIMITED RUN OF 00]` | `LBhPJG8HKk1g1yZd` | `#00E5FF`, non-system font |
+| `[PRODUCT TYPE]` | `LB85r6JRzQBy3qz9` | `#00E5FF` |
+| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `LBX9R9Brpc36yQG3` | `#00E5FF` |
 
-`[PRODUCT TYPE]` takes one of: TEE, STICKER, PIN, PATCH, PRINT. The full list was not written
-into the placeholder because the string overflowed the element at the inherited font size.
+`[PRODUCT TYPE]` takes one of: TEE, STICKER, PIN, PATCH, PRINT. The full list is not written
+into the placeholder because at 20 characters it does not fit the slot.
 
 ### Master 04, drop carousel cover, `DAHck1XFDkM`
 
-| Field | Locator ID | Colour |
+| Field | Element ID | Colour |
 |---|---|---|
-| `[ART PLACEHOLDER]` | `...-LBFhykFfrmgt5Ckq` | `#F2EDE4` |
-| `[DROP NAME]` | `...-LBLlpl1hbCMwkxRJ` | `#F2EDE4` |
-| `[DROP DATE: MONTH 00]` | `...-LBJlDJfYndFrDCLr` | `#F2EDE4` |
-| `[TIME: 00:00 PT]` | `...-LBwtXsL5lTBgtfwn` | `#2FA3AC` |
-| `[ITEM COUNT: 00 PIECES]` | `...-LBzq03t3YJYLW29z` | `#F2EDE4`, non-system font |
-| `[SWIPE FOR THE FULL DROP]` | `...-LB85r6JRzQBy3qz9` | `#C8A24A` |
-| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `...-LBX9R9Brpc36yQG3` | `#2FA3AC` |
+| `[ART SLOT 881 x 760]` | `LBFhykFfrmgt5Ckq` | `#F2EDE4` |
+| `[DROP NAME 2 LINES MAX]` | `LBLlpl1hbCMwkxRJ` | `#B8FF00` |
+| `[DROP DATE: MONTH 00]` | `LBJlDJfYndFrDCLr` | `#F2EDE4` |
+| `[TIME: 00:00 PT]` | `LBwtXsL5lTBgtfwn` | `#FF2E88` |
+| `[ITEM COUNT: 00 PIECES]` | `LBzq03t3YJYLW29z` | `#00E5FF`, non-system font |
+| `[SWIPE FOR THE FULL DROP]` | `LB85r6JRzQBy3qz9` | `#00E5FF` |
+| `[HANDLE: @ACTIVELYPSYCHOTIC]` | `LBX9R9Brpc36yQG3` | `#00E5FF` |
 
 ## Fill procedure
 
@@ -155,85 +229,80 @@ place; always work on a copy.
 `select:mcp__Canva__copy-design,mcp__Canva__read-design,mcp__Canva__edit-design,mcp__Canva__move-item-to-folder,mcp__Canva__upload-asset-from-url`
 Every Canva call requires a `user_intent` string.
 
-**Step 1. Copy the master.** `copy-design` with the `design_id` of the master you need.
-Record the new `design_id` from the response. The copy keeps the same locator IDs as the
-master, which is what makes step 3 safe.
+**Step 1. Copy the master.** `copy-design` with the `design_id` of the master you need. Record
+the new `design_id` from the response.
 
 **Step 2. Open a transaction.** `read-design` on the new design with `open_transaction: true`
-and `filter.fields` of `["design_content"]`. Record the `transaction_id`. Confirm that the
-locator IDs in the response match the table above. If they do not, use the ones in the
-response, matching slots by their current placeholder text.
+and `filter.fields` of `["design_content"]`. Record the `transaction_id` and the actual
+element IDs from the response; a copy may renumber shapes.
 
-> Transactions expire. If a later call returns "Editing transaction not found", simply repeat
-> step 2 to get a fresh `transaction_id` and continue. Nothing is lost; uncommitted edits are
-> discarded, so re-apply them.
+> **Transactions do not survive a container restart or a long pause.** If any call returns
+> "Editing transaction not found", every uncommitted edit in it is gone. Repeat step 2 for a
+> fresh `transaction_id` and re-apply. Keep the gap between opening and committing as short as
+> possible: send all operations in one call, then commit in the next.
 
-**Step 3. Replace the text.** One `edit-design` call with `finalize: "keep_open"`,
-`page_index: 1`, and one `replace_text` operation per field, each with the locator ID from
-the table and the real copy. Do not change colours or sizes; the system is already set.
+**Step 3. Check the copy length first.** Compare each string against the character limits
+table above before writing anything. Shorten over-length copy now, not after it collides.
 
-**Step 4. Place the artwork, if any.** `upload-asset-from-url` with a public HTTPS URL to get
-an `asset_id`, then in an `edit-design` call apply `update_fill` to
-`PBxNNkyTSVJ6J4Q9-LB3R0M2pMb05jHCD` with that `asset_id`, `asset_type: "image"` and real
-`alt_text`. Then `delete_element` on `PBxNNkyTSVJ6J4Q9-LBFhykFfrmgt5Ckq` so the caption does
-not sit on top of the artwork.
+**Step 4. Replace the text.** One `edit-design` call with `finalize: "keep_open"`,
+`page_index: 1`, and one `replace_text` operation per field. Do not change colours or sizes;
+the system is already set.
 
-**Step 5. Verify before saving.** `read-design` on the design with the `transaction_id` and
-`filter.fields` of `["design_content", "thumbnails"]`. Check two things: that every bracketed
-placeholder is gone, and that no two elements overlap. Compare each element's `top` plus
-`height` against the `top` of the element below it. Longer real copy than the placeholder is
-the usual cause of an overlap.
+**Step 5. Place the artwork, if any.** `upload-asset-from-url` with a public HTTPS URL to get
+an `asset_id`. Then in one `edit-design` call: `insert_fill` with that `asset_id`,
+`asset_type: "image"`, real `alt_text`, and the slot's top, left, width and height from the
+geometry table; `delete_element` on the slot label `LBFhykFfrmgt5Ckq`; `delete_element` on the
+slot shape. Then `layer_element` each text element to `front` in reading order, because an
+inserted fill lands on top of everything.
 
-**Step 6. Fix, then commit.** Correct any overlap with `position_element`. When the thumbnail
+**Step 6. Verify before saving.** `read-design` with the `transaction_id` and `filter.fields`
+of `["design_content", "thumbnails"]`. Check that every bracketed placeholder is gone, that no
+element's `top` plus `height` exceeds the `top` of the element below it, and that no display
+block grew to a third line.
+
+**Step 7. Fix, then commit.** Correct any overlap with `position_element`. When the thumbnail
 is right, call `edit-design` with `finalize: "commit"` and no operations. A commit cannot be
 undone.
 
-**Step 7. File and report.** `move-item-to-folder` into the output folder, then report the
-design ID and the edit link.
+**Step 8. File and report.** `move-item-to-folder` into the output folder, then report the
+design ID. Do not report a short link; they rotate.
 
 ## Known limitations
 
 1. **Font family cannot be set through the API.** `edit-design` has no font family parameter.
    The two inserted fields noted above therefore carry Canva's default typeface. Fix in the
    editor.
-2. **Image-filled rectangles cannot be recoloured.** `recolor_element` returns
-   `not_permitted` with `target.type="rect-element"` for the artwork block, the rule and the
-   divider, because their fill is an image rather than a solid colour. Their colours are as
-   generated and can only be changed in the Canva editor.
+2. **Editing transactions are lost on a container restart.** Three restarts during the
+   2026-12-03 session each discarded a set of uncommitted edits. This is why the fill
+   procedure sends all operations in one call.
 3. **The brand kit was not applied.** A brand kit exists on the account
    (`brand_kit_id kAF5ppZL_rs`) but `list-brand-kits` returns only its ID, with no palette or
-   font data, so there was nothing to apply or document. If it holds a palette you prefer,
-   the master can be regenerated against it and the other three re-derived.
-4. **The page background carries ghost artifacts.** The background image `MAHcj_XSLzE` was
-   generated for the original 1080 x 1440 feed post and holds faint impressions of layout
-   furniture. Each master places it at a different scale and offset, so the ghosts land in
-   different places; they are most visible in the lower third of master 02. They are pixels in
-   the image, not elements, so no element edit removes them. Covering the page with a solid
-   `#0B0B0C` rectangle layered to the back would remove them and make the contrast ratios
-   above exact, at the cost of the generated background's subtle gradient. Not done, because
-   that is a taste decision.
+   font data, so there was nothing to apply. The neon palette above was derived from the
+   supplied reference art instead, with contrast computed per colour.
+4. **No master exposes autofill data fields.** `update_autofill_field` exists and the masters
+   are fixed-page designs, so tagging is possible, but none is tagged yet. Until that is done,
+   bulk fill from a spreadsheet is not available and each asset must be filled by the
+   procedure above.
 5. **Superseded drafts remain in your Canva account at root level.** The MCP connector has no
    delete tool, so these were moved out of the masters folder but could not be removed. Delete
    them manually: `DAHcj9m8RhE`, `DAHcjwbZxIo`, `DAHcj3n_k1k`, `DAHcj4ow7d0`, `DAHcj6cfB78`,
    `DAHcj2mxvm8`.
 
+### Limitations resolved on 2026-12-03
+
+- **Ghost artifacts in the page background.** The generated background image `MAHcj_XSLzE` was
+  sized for the original 1080 x 1440 canvas and carried faint impressions of layout furniture,
+  landing differently on each master. A solid `#000000` rectangle now covers each canvas,
+  layered behind every element. The ghosts are gone and the contrast figures above are exact.
+- **Image-filled rectangles could not be recoloured.** `recolor_element` returned
+  `not_permitted` with `target.type="rect-element"` on the rules and dividers. They have been
+  replaced with real vector shapes carrying solid brand colours, so the restriction no longer
+  applies to anything in the set.
+- **The artwork panels were dead slots.** On masters 01, 02 and 03 the panel was an image fill
+  with `isMediaReplaceable: false`, so no artwork could ever be placed in it through the API.
+  All four are now marked slots that the fill procedure can populate with `insert_fill`.
+
 ## Review
 
-An independent check of these four designs, performed by a reviewer that was given only the
-design IDs and none of the build reasoning, is in `FEEDBACK.md`. It returned 11 clear fixes
-and 23 items needing your judgement.
-
-**All 11 clear fixes have been applied and verified**, and the applied-fix log at the end of
-`FEEDBACK.md` records every coordinate changed. In summary: the gold rule, the artwork panel,
-the artwork caption and several centred lines were each off the centre axis by 4 to 67 px in a
-consistent leftward or rightward bias inherited from the original generation, and the image
-placeholder was the only one of 22 fields not wrapped in square brackets. Both classes are now
-corrected across all four masters, which is why the field tables above show
-`[ART PLACEHOLDER]` rather than `ART PLACEHOLDER`.
-
-The 23 remaining items are yours to decide. The most consequential, and the one to read first,
-is that **the display headline slot holds about 21 to 23 characters on one line** while master
-01's own label reads "6 WORDS MAX", which is roughly 35 characters. Vertical clearance below
-the headline is 22 to 45 px against the 150 to 230 px a wrapped second line needs, so longer
-copy collides with the rule beneath it rather than wrapping safely. Decide a real character
-limit per slot before the first fill run.
+An independent check of these four designs, performed by a reviewer given only the design IDs
+and none of the build reasoning, is in `FEEDBACK.md`, along with the log of every fix applied.
