@@ -1,0 +1,29 @@
+{
+  "name": "bob_mouth_to_mouth",
+  "title": ["BOB", "FRAPPLES"],
+  "style": "portal",
+  "palette": "inferno",
+  "bars": 12,
+  "bpm": 130,
+  "beats_per_face": 4,
+  "zoom_per_face": 4.2,
+  "centre": 0.52,
+  "clips": {"n1": "n1.mp4", "n2": "n2.mp4", "n3": "n3.mp4", "n4": "n4.mp4"},
+  "assets": {
+    "trex": {"clip": "n3", "frame": 1950, "count": 12, "axis": 0.48, "side": 1, "anchor": 0.385, "opening": [0.185, 0.105]},
+    "bug": {"clip": "n3", "frame": 588, "count": 11, "axis": 0.481, "side": 1, "anchor": 0.565, "opening": [0.085, 0.07]},
+    "robe": {"clip": "n3", "frame": 3255, "count": 9, "axis": 0.5, "side": -1, "anchor": 0.3, "opening": [0.075, 0.085]},
+    "whale": {"clip": "n3", "frame": 2602, "count": 14, "axis": 0.559, "side": -1, "anchor": 0.53, "opening": [0.165, 0.055]},
+    "planet": {"clip": "n4", "frame": 322, "count": 10, "axis": 0.494, "side": 1, "anchor": 0.52, "opening": [0.18, 0.12]},
+    "oni": {"clip": "n4", "frame": 1792, "count": 8, "axis": 0.496, "side": -1, "anchor": 0.83, "opening": [0.125, 0.045]},
+    "fang": {"clip": "n2", "frame": 301, "count": 9, "axis": 0.498, "side": 1, "anchor": 0.545, "opening": [0.26, 0.035]},
+    "mech": {"clip": "n4", "frame": 1535, "count": 14, "axis": 0.482, "side": 1, "anchor": 0.78, "opening": [0.11, 0.055]},
+    "blue": {"clip": "n2", "frame": 250, "count": 8, "axis": 0.5, "side": 1, "anchor": 0.375, "opening": [0.075, 0.06]},
+    "troll": {"clip": "n4", "frame": 433, "count": 9, "axis": 0.45, "side": -1, "anchor": 0.56, "opening": [0.06, 0.05]},
+    "beats": {"clip": "n4", "frame": 1332, "count": 30, "axis": 0.351, "side": -1, "exact": true, "half_width": 0.35, "anchor": 0.52, "opening": [0.095, 0.055]},
+    "bear": {"clip": "n3", "frame": 3167, "count": 8, "axis": 0.53, "side": 1, "anchor": 0.535, "opening": [0.23, 0.065]}
+  },
+  "order": ["trex", "oni", "planet", "bug", "bear", "beats", "robe", "mech", "whale", "fang", "troll", "blue"],
+  "music": {"voice": "maw", "seed": 3},
+  "cover": {"at": 13.95, "y": 0.76}
+}

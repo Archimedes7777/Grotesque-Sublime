@@ -1,0 +1,24 @@
+{
+  "name": "bob_everything_is_watching",
+  "title": ["BOB", "FRAPPLES"],
+  "style": "totem",
+  "palette": "candy",
+  "bars": 12,
+  "bpm": 130,
+  "seed": 7,
+  "clips": {"n1": "n1.mp4", "n2": "n2.mp4", "n3": "n3.mp4", "n4": "n4.mp4"},
+  "assets": {
+    "eye": {"clip": "n4", "frame": 30, "count": 6, "axis": 0.526, "side": 1, "anchor": 0.395, "scale": 0.62, "eye": [0, 0.395, 0.2]},
+    "crossed": {"clip": "n1", "frame": 604, "count": 6, "axis": 0.522, "side": 1, "anchor": 0.36, "scale": 0.6, "gain": 0.85, "eye": [0.265, 0.36, 0.165]},
+    "pizza": {"clip": "n3", "frame": 2711, "count": 3, "axis": 0.475, "side": -1, "anchor": 0.45, "scale": 0.6, "eye": [0, 0.455, 0.16]},
+    "fuzzy": {"clip": "n4", "frame": 864, "count": 5, "axis": 0.496, "side": 1, "anchor": 0.4, "scale": 0.72, "eye": [0.135, 0.375, 0.115]},
+    "socket": {"clip": "n3", "frame": 1082, "count": 9, "axis": 0.93, "side": -1, "exact": true, "half_width": 0.62, "anchor": 0.42, "scale": 0.56},
+    "lime": {"clip": "n3", "frame": 3031, "count": 1, "axis": 0.509, "side": 1, "anchor": 0.42, "scale": 0.58, "eye": [0.18, 0.445, 0.11]},
+    "amber": {"clip": "n3", "frame": 3016, "count": 7, "axis": 0.465, "side": -1, "anchor": 0.4, "scale": 0.62},
+    "plume": {"clip": "n2", "frame": 145, "count": 1, "axis": 0.14, "side": 1, "exact": true, "half_width": 0.62, "anchor": 0.24, "scale": 0.72, "eye": [0.088, 0.232, 0.045]},
+    "cat": {"clip": "n4", "frame": 502, "count": 1, "axis": 0.525, "side": -1, "anchor": 0.32, "scale": 0.8}
+  },
+  "order": ["eye", "fuzzy", "lime", "pizza", "cat", "crossed", "plume", "amber", "socket", "pizza", "fuzzy", "eye", "lime", "cat", "plume", "crossed", "amber", "socket"],
+  "music": {"voice": "gaze", "seed": 5},
+  "cover": {"at": 5.0, "y": 0.76}
+}
