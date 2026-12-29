@@ -15,6 +15,7 @@ Nothing in this repository posts to a social account or holds a password. Agents
 | `.claude/` | Claude Code settings, the command guard, and the session-start integrity check |
 | `docs/` | Content calendar, drafts, account hardening checklist, incident runbook, Postiz plan, trademark plan, GitHub and sandbox setup guides |
 | `scripts/` | Skill integrity check, upstream drift check, guard regression tests |
+| `tools/weekly-reel/` | Template that turns the owner's clips into one finished Reel and cover per week. Settings and code only, no media |
 | `.github/workflows/` | CI gate (`Skills integrity`) and the monthly upstream watch |
 
 ## Start here

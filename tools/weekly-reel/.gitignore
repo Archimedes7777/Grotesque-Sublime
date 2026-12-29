@@ -1,0 +1,17 @@
+work/
+__pycache__/
+# Your art, songs and finished videos stay out of this public repository
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.npy
+*.onnx
+*.bin
+*.param
+*.ttf

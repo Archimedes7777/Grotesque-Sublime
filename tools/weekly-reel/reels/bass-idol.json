@@ -1,0 +1,19 @@
+{
+  "name": "bob_bass_idol",
+  "title": ["BOB", "FRAPPLES"],
+  "style": "liquid",
+  "palette": "idol",
+  "bars": 12,
+  "bpm": 130,
+  "advance": 34,
+  "speed": 0.8,
+  "clips": {"n1": "n1.mp4", "n2": "n2.mp4", "n3": "n3.mp4"},
+  "base": {"clip": "n1", "frame": 150, "axis": 0.496, "side": 1, "zoom": 1.0, "eye_y": 0.5, "swirl": 0.5, "mirror_flow": true},
+  "faces": [
+    {"label": "teal skull", "clip": "n2", "frame": 294, "axis": 0.500, "side": 1, "anchor": 0.52, "zoom": 0.76, "oval": [0.38, 0.62], "at": 0.47, "from": 3, "to": 18},
+    {"label": "lung skull", "clip": "n2", "frame": 230, "axis": 0.504, "side": 1, "anchor": 0.50, "zoom": 0.76, "oval": [0.38, 0.60], "at": 0.47, "from": 18, "to": 33},
+    {"label": "headphone skull", "gain": 0.75, "clip": "n3", "frame": 2492, "axis": 0.521, "side": 1, "anchor": 0.43, "zoom": 1.40, "oval": [0.44, 0.48], "at": 0.47, "from": 33, "to": 48}
+  ],
+  "music": {"voice": "idol", "seed": 7},
+  "cover": {"at": 5.0, "y": 0.72, "palette": "inferno"}
+}
